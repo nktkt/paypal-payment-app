@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PayPal Payment</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>PayPal Payment</h1>
+
+    <div class="product-card">
+      <h2>Order Payment</h2>
+      <p class="description">Enter the amount and complete your payment with PayPal.</p>
+
+      <div class="amount-group">
+        <label for="amount">Amount:</label>
+        <select id="currency">
+          <option value="USD">USD</option>
+          <option value="EUR">EUR</option>
+          <option value="GBP">GBP</option>
+          <option value="JPY">JPY</option>
+          <option value="CAD">CAD</option>
+          <option value="AUD">AUD</option>
+        </select>
+        <input type="number" id="amount" value="10.00" min="1" step="0.01" />
+      </div>
+
+      <p class="price" id="display-price">$10.00</p>
+
+      <!-- PayPal Buttons render here -->
+      <div id="paypal-button-container"></div>
+
+      <div class="spinner" id="spinner">Processing payment…</div>
+
+      <div class="result" id="result"></div>
+    </div>
+  </div>
+
+  <!-- PayPal JS SDK is loaded dynamically by app.js after fetching the client ID -->
+  <script src="/app.js"></script>
+</body>
+</html>
